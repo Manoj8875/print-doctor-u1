@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Doctor — Snapmaker U1 · 12 Languages</title>
+<style>
+:root{--bg:#0d1117;--card:#161c26;--card2:#1c2534;--line:#2a3548;--txt:#f2f5fa;--mut:#9fb0c3;--acc:#ff7a1a;--acc2:#ffb347;--ok:#2ecc71}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#3a2410 0,transparent 60%),var(--bg);color:var(--txt)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;background:#2a1a0c;color:var(--acc2);border:1px solid #5a3a16;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:40px;line-height:1.08;margin:14px 0 8px}h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:17px;line-height:1.55;margin:0 0 8px}
+.note{background:#12241a;border:1px solid #1f4d33;color:#b9f0cf;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;margin:16px 0 22px}
+h2{font-size:21px;margin:26px 0 12px}
+.langbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.langbar button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
+.langbar button.on{border-color:var(--acc);background:#2a1a0c;color:var(--acc2);font-weight:700}
+.ask{background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:18px;margin-top:18px}
+.ask textarea{width:100%;background:#0f1622;border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:13px;font:inherit;font-size:16px;min-height:64px;resize:vertical}
+.ask button{margin-top:11px;background:var(--acc);border:0;color:#14100b;font:inherit;font-weight:800;font-size:16px;border-radius:11px;padding:13px 20px;cursor:pointer;width:100%}
+.ask small{color:var(--mut);display:block;margin-top:9px;line-height:1.5}
+#askmsg{display:none;margin-top:13px;line-height:1.55;font-size:15px;background:#0f1622;border-radius:12px;padding:12px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+.sym{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;color:var(--txt);cursor:pointer;font:inherit;width:100%}
+[dir=rtl] .sym{text-align:right}
+.sym:active,.sym.on{border-color:var(--acc);background:var(--card2)}
+.sym b{display:block;font-size:17px;margin-bottom:4px}.sym small{color:var(--mut);font-size:14px;line-height:1.45;display:block}
+.sym .ic{font-size:24px;display:block;margin-bottom:8px}
+#result{display:none;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:18px;margin-top:18px}
+#result h3{margin:0 0 6px;font-size:22px}#result .why{color:var(--mut);line-height:1.55;margin:0 0 14px}
+.step{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line);line-height:1.5;font-size:16px}
+.step input{width:21px;height:21px;accent-color:var(--acc);flex:0 0 auto;margin-top:2px}
+.step.done span{color:var(--mut);text-decoration:line-through}
+.set{background:#0f1622;border:1px dashed #3a4a63;border-radius:12px;padding:12px 14px;margin-top:14px;line-height:1.65;font-size:15px}
+.set b{color:var(--acc2)}
+.bar{height:9px;background:#232f42;border-radius:99px;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .3s}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+label{display:block;color:var(--mut);font-size:14px;margin:13px 0 6px}
+input[type=number]{width:100%;background:#0f1622;border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:13px;font-size:17px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.out div{background:#0f1622;border-radius:13px;padding:14px}.out b{font-size:24px;display:block;color:var(--acc2)}.out small{color:var(--mut)}
+.foot{color:var(--mut);font-size:14px;line-height:1.6;margin-top:26px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<span class="badge" id="badge"></span>
+<h1>Print <span>Doctor</span></h1>
+<p class="sub" id="sub"></p>
+<div class="langbar" id="langbar"></div>
+<div class="note" id="note"></div>
+
+<div class="ask">
+<h2 id="askH" style="margin-top:0"></h2>
+<textarea id="askbox"></textarea>
+<button id="askbtn"></button>
+<small id="askhint"></small>
+<div id="askmsg"></div>
+</div>
+
+<h2 id="probH"></h2>
+<div class="grid" id="grid"></div>
+<div id="result"></div>
+
+<h2 id="calcH"></h2>
+<div class="calc">
+<label id="lLeft"></label><input type="number" id="left" value="640" min="0">
+<label id="lPer"></label><input type="number" id="per" value="85" min="1">
+<label id="lPrice"></label><input type="number" id="price" value="1200" min="0">
+<div class="out">
+<div><b id="prints">—</b><small id="oPrints"></small></div>
+<div><b id="cost">—</b><small id="oCost"></small></div>
+</div>
+</div>
+<p class="foot" id="foot"></p>
+</div>
+<script>
+const ICONS=["🕸️","↔️","🍌","🧲","🕳️","🎨","🐘","🍝"];
+const KW=[
+"stringing strings hair threads oozing jaala dhaage dhage hilos pelillos fils cheveux fäden faden fios teia 拉丝 丝 糸引き 糸 실 거미줄 خيوط شعيرات нити паутина fili capelli",
+"layer shift shifted offset khisak sarak desplazamiento capa décalage couche schichtversatz versatz deslocamento camada 错层 移位 層ずれ レイヤーずれ 층 밀림 انزياح الطبقة смещение слоя sfasamento strato",
+"warping warp corners lifting kone uth deformación esquinas déformation coins verzug ecken empenamento cantos 翘边 卷边 反り 角 실림 뒤틀림 التواء الزوايا коробление углы deformazione angoli",
+"first layer adhesion not sticking chipki primera capa adherencia première couche adhérence erste schicht haftung primeira camada aderência 首层 不粘 一層目 定着 첫 층 접착 الطبقة الأولى التصاق первый слой прилипание primo strato adesione",
+"under extrusion under-extrusion holes gaps chhed subextrusión sous-extrusion unterextrusion subextrusão 欠挤出 缺料 押し出し不足 압출 부족 نقص البثق недоэкструзия sottoestrusione",
+"color bleed colour mixing rang mil purge flush mezcla color mélange couleur farbvermischung mistura cor 串色 混色 色混ざり 色混 混ざ 색 번짐 اختلاط الألوان смешение цвета mescolanza colore",
+"elephant foot neeche phaila pata elefante pied éléphant elefantenfuß pé elefante 象脚 象の足 코끼리 발 قدم الفيل слоновья нога piede elefante",
+"spaghetti failed print fell gir gaya espagueti échec druckfehler falha 失败 炒面 スパゲッティ 실패 سباغيتي فشل спагетти fallito"
+];
+const LANGS=[["en","English"],["hi","Hindi · हिन्दी"],["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["zh","中文"],["ja","日本語"],["ko","한국어"],["ar","العربية"],["ru","Русский"],["it","Italiano"]];
+const DATA={};
+
+DATA.en={ui:{badge:"For Snapmaker U1 · Answers in 12 languages",sub:"Print went wrong? Ask in <b>any language</b> or tap a problem — the app explains <b>why it happened</b>, <b>how to fix it</b> and <b>which setting to change</b>, in your language.",note:"✅ Working app: pick your language above, type your problem below in any language or script, and the correct answer opens in your selected language.",askH:"🗣️ Ask in your language",askPh:"e.g. my print has thin hairs / mere print me dhaage aa rahe hain / 拉丝怎么办",askBtn:"Get the answer",askHint:"Type in any language or script — English, Hindi, Chinese, Arabic… the app understands the problem and answers in the language selected above.",noMatch:"I could not match that yet. Tap the closest problem below — or try words like: stringing, warping, layer shift, first layer, color bleed, spaghetti.",matched:"✅ Understood! Your problem matches:",probH:"1 · What problem do you see?",why:"Why it happens:",step:"Step",setting:"Setting:",tick:"Tick each step as you do it — when all are ticked, run a small test print.",done:"🎉 All steps done! Run a small test print — if fixed, start the big print.",prog:"steps done, keep going.",calcH:"2 · Filament Calculator",lLeft:"Filament left on spool (grams)",lPer:"Filament per print (grams)",lPrice:"Filament price (₹ per kg)",oPrints:"more prints possible",oCost:"material cost per print",printWord:"prints",foot:"Print Doctor — for every 3D-printing learner, in their own language.<br>Coming next: Filament & Shop Calculator · Photo to Print · Print Diary + Queue"},p:[
+["Stringing — thin hairs","Fine threads between two parts","The nozzle is too hot or the filament is wet, so plastic keeps oozing while the head travels empty.",["Dry the filament — wet filament is the biggest cause","Lower nozzle temperature 5–10°C and test","Increase retraction, then run a small stringing test","Increase travel speed so the head moves away fast"],"PLA: Nozzle 195–205°C · Retraction 0.8–1.2 mm (direct drive) · Travel 150 mm/s+"],
+["Layer Shift — layers moved","The print suddenly shifted sideways","A loose belt, the nozzle hitting the print, or speed so high the motor skips steps.",["Check belt tension — tight like a guitar string, not more","Reduce print speed 20% and retry","Turn on Z-hop so the nozzle lifts over the print","Make sure the model sticks well; a loose print gets hit"],"First test: Speed 60 mm/s · Z-hop 0.4 mm · Lower acceleration"],
+["Warping — corners lifting","Print corners curl up off the bed","Plastic shrinks as it cools. Hot below, cold above — that pull lifts the corners.",["Raise bed temperature 5–10°C","Turn on brim — a thin edge layer holds it down","Fan off or very low for the first 3 layers","Keep room/AC drafts off the printer"],"PLA: Bed 60°C · Brim 8 mm · Fan 0% first 3 layers, then 100%"],
+["First Layer not sticking","The first layer won't stay on the bed","The nozzle is too far from the bed, or the bed has oil/dust. The first layer is the foundation.",["Auto-level with the bed heated","Clean the bed — remove fingerprint oil","Lower Z-offset: the line should look slightly squished, not round","Halve first-layer speed"],"First layer: Speed 25 mm/s · Line width 120% · PLA bed 60°C"],
+["Under-extrusion — holes","Thin walls, empty gaps in layers","A partly clogged nozzle, filament catching, or temperature too low so plastic can't flow fully.",["Clean the nozzle with a cold pull","Check the filament path for bends or snags","Raise temperature 5°C and test","Confirm filament diameter is 1.75 mm in the slicer"],"Keep flow at 100% and clear the clog first — raising flow is not the cure"],
+["Color Bleed (U1)","One colour bleeds into another in 4-colour prints","On the U1, old filament remains in the nozzle at colour change. Too little purge makes colours dirty.",["Increase purge/flush amount at colour change","Use even more purge when a light colour follows a dark one","Keep the prime tower on so leftover colour exits there","Test small first; go big only when colours are clean"],"U1 tip: Dark → Light needs the most flush — that's where it fails most"],
+["Elephant Foot","The bottom of the print bulges out","First layers stay soft from bed heat and spread under the weight above.",["Lower bed temperature 5°C","Slightly reduce first-layer flow","Turn on elephant-foot compensation in the slicer","Or raise the model on a raft"],"Compensation 0.15–0.25 mm · PLA bed 55–60°C"],
+["Spaghetti — print fell","A tangled nest of plastic on the bed","The print detached and the nozzle kept extruding into air. Found late, hours are wasted.",["A firmly stuck first layer is the real cure","Always use brim on models with small contact area","Check supports in the preview before printing","Watch the first 10 minutes before leaving a long print"],"U1 tip: Make checking the first layer on camera a habit — it saves prints"]]};
+DATA.hi={ui:{badge:"Snapmaker U1 ke liye · 12 bhashaon me jawab",sub:"Print kharab ho gaya? <b>Kisi bhi bhasha</b> me pucho ya dikkat chuno — app batayega <b>kyun hua</b>, <b>kaise theek karein</b> aur <b>kaunsi setting badlein</b>, tumhari bhasha me.",note:"✅ Chalti hui app: upar apni bhasha chuno, neeche kisi bhi bhasha me dikkat likho, sahi jawab chuni hui bhasha me khulega.",askH:"🗣️ Apni bhasha me pucho",askPh:"jaise: mere print me dhaage aa rahe hain / kone uth gaye / रंग मिल गया",askBtn:"Jawab do",askHint:"Kisi bhi bhasha ya lipi me likho — Hindi, English, Chinese, Arabic… app dikkat samajh kar upar chuni bhasha me jawab dega.",noMatch:"Ye abhi samajh nahi aya. Neeche sabse milti-julti dikkat dabao — ya ese shabd try karo: dhaage, kone uthna, layer shift, first layer, rang milna, spaghetti.",matched:"✅ Samajh gaya! Tumhari dikkat ye hai:",probH:"1 · Print me kya dikkat dikhi?",why:"Kyun hota hai:",step:"Step",setting:"Setting:",tick:"Har step karke tick karo — sab tick ho jaye to chhota test print lo.",done:"🎉 Sab step ho gaye! Ab chhota test print lo — dikkat gayi to bada print shuru karo.",prog:"step ho gaye, aage badho.",calcH:"2 · Filament Hisab",lLeft:"Spool par bacha filament (gram)",lPer:"Ek print me lagta hai (gram)",lPrice:"Filament ki keemat (₹ per kg)",oPrints:"print aur ban sakte hain",oCost:"ek print ki material keemat",printWord:"print",foot:"Print Doctor — har 3D printing seekhne wale ke liye, uski apni bhasha me.<br>Agli apps: Filament Hisab + Dukaan Calculator · Design Se Print Tak · Print Diary + Queue"},p:[
+["Stringing — jaala / baal jaise dhaage","Do hisso ke beech patle dhaage latke hain","Nozzle zyada garam hai ya filament geela hai, isliye plastic tapakta rehta hai jab head khaali ghoomta hai.",["Filament ko sukhao — geela filament sabse badi wajah hai","Nozzle temperature 5–10°C kam karke test print lo","Retraction badhao, phir chhota stringing test print karo","Travel speed badhao taaki head jaldi dusri jagah pahunche"],"PLA: Nozzle 195–205°C · Retraction 0.8–1.2 mm (direct drive) · Travel 150 mm/s+"],
+["Layer Shift — parat khisak gayi","Print beech me ek taraf sarak gaya hai","Belt dheeli hai, ya nozzle print se takra gaya, ya speed itni zyada ki motor step miss kar gaya.",["Belt ki kasav check karo — guitar ke taar jaisi tight, zyada nahi","Print speed 20% kam karke dobara try karo","Z-hop on karo taaki nozzle print ke upar se uthe","Model ko bed par sahi chipkao, hila hua print takrata hai"],"Pehla test: Speed 60 mm/s · Z-hop 0.4 mm · Acceleration kam rakho"],
+["Warping — kone uth gaye","Print ke kone bed se upar uth rahe hain","Plastic thanda hote hi sikudta hai. Neeche garam, upar thanda — is kheench se kone uthte hain.",["Bed temperature 5–10°C badhao","Brim on karo — kinare par patli parat pakad majboot karti hai","Pehli 3 parat par fan band ya bahut kam rakho","Kamre ki hawa / AC ki seedhi hawa printer par na pade"],"PLA: Bed 60°C · Brim 8 mm · Fan pehli 3 layer 0%, phir 100%"],
+["First Layer nahi chipki","Pehli parat bed par rukti hi nahi","Nozzle bed se door hai, ya bed par tel/dhool hai. Pehli parat hi poore print ki neev hai.",["Bed ko garam karke auto-level chalao","Bed ko saaf karo — tel wali ungliyon ke nishan hatao","Z-offset thoda neeche karo: parat halki dabi hui dikhni chahiye, gol dhaaga nahi","Pehli parat ki speed aadhi rakho"],"First layer: Speed 25 mm/s · Line width 120% · Bed PLA 60°C"],
+["Under-extrusion — parat me chhed","Deewaar patli, beech-beech me khaali jagah","Nozzle aadha band hai, ya filament atak raha hai, ya temperature kam hai isliye plastic poora nahi nikalta.",["Nozzle garam karke cold-pull se saaf karo","Filament ka rasta check karo — kahin muda ya atka to nahi","Temperature 5°C badha kar test karo","Slicer me filament diameter 1.75 mm pakka check karo"],"Flow 100% rakho, pehle band nozzle saaf karo — flow badhana ilaaj nahi hai"],
+["Rang mil gaya — Color Bleed (U1)","4-rang print me ek rang dusre me ghus gaya","U1 me rang badalte samay purana filament nozzle me bacha reh jata hai. Purge kam ho to rang ganda dikhta hai.",["Rang badalne par purge / flush ki matra badhao","Halke rang se pehle gehra rang aaye to purge aur zyada rakho","Prime tower on rakho taaki bacha rang wahan nikle","Pehla test chhota rakho, rang saaf aaye tab bada print lo"],"U1 tip: Dark → Light rang par flush sabse zyada rakho, yahi sabse zyada bigadta hai"],
+["Elephant Foot — neeche phaila hua","Print ka neeche wala hissa bahar nikla hai","Pehli paratein bed ki garmi se naram rehti hain aur upar ke wazan se phail jati hain.",["Bed temperature 5°C kam karo","Pehli parat ka flow thoda kam rakho","Slicer me elephant-foot compensation on karo","Model ko raft par uthakar bhi try kar sakte ho"],"Compensation 0.15–0.25 mm · Bed PLA 55–60°C"],
+["Spaghetti — print gir gaya","Bed par plastic ka guchha / jaala ban gaya","Print bed se ukhad gaya aur nozzle hawa me plastic nikalta raha. Der se pata chale to ghanto barbaad.",["Pehli parat pakki chipki ho — wahi asal ilaaj hai","Chhote hisse wale model par brim zaroor lagao","Support sahi jagah hai ya nahi, preview me dekho","Lamba print raat ko chhodne se pehle pehli 10 minute dekho"],"U1 tip: Camera se pehli parat check karne ki aadat banao, print bachega"]]};
+DATA.es={ui:{badge:"Para Snapmaker U1 · Respuestas en 12 idiomas",sub:"¿La impresión salió mal? Pregunta en <b>cualquier idioma</b> o toca un problema: la app explica <b>por qué pasó</b>, <b>cómo arreglarlo</b> y <b>qué ajuste cambiar</b>, en tu idioma.",note:"✅ App funcional: elige tu idioma arriba, escribe tu problema en cualquier idioma y la respuesta correcta se abrirá en el idioma elegido.",askH:"🗣️ Pregunta en tu idioma",askPh:"ej.: mi impresión tiene hilos / se levantan las esquinas",askBtn:"Ver la respuesta",askHint:"Escribe en cualquier idioma: la app entiende el problema y responde en el idioma elegido arriba.",noMatch:"Aún no lo reconozco. Toca el problema más parecido abajo, o prueba: hilos, esquinas, capa desplazada, primera capa, mezcla de color, espagueti.",matched:"✅ ¡Entendido! Tu problema es:",probH:"1 · ¿Qué problema ves?",why:"Por qué pasa:",step:"Paso",setting:"Ajuste:",tick:"Marca cada paso al hacerlo; al terminar, haz una impresión de prueba pequeña.",done:"🎉 ¡Listo! Haz una prueba pequeña; si se arregló, empieza la impresión grande.",prog:"pasos hechos, sigue.",calcH:"2 · Calculadora de filamento",lLeft:"Filamento restante (gramos)",lPer:"Filamento por impresión (gramos)",lPrice:"Precio del filamento (₹/kg)",oPrints:"impresiones más posibles",oCost:"costo de material por impresión",printWord:"impresiones",foot:"Print Doctor — para quien aprende impresión 3D, en su idioma."},p:[
+["Stringing — hilos finos","Hilos entre dos partes","La boquilla está muy caliente o el filamento está húmedo y gotea al viajar.",["Seca el filamento: es la causa principal","Baja la boquilla 5–10 °C y prueba","Aumenta la retracción y haz una prueba pequeña","Aumenta la velocidad de viaje"],"PLA: Boquilla 195–205 °C · Retracción 0,8–1,2 mm · Viaje 150 mm/s+"],
+["Desplazamiento de capa","La impresión se movió de lado","Correa floja, boquilla que choca o velocidad tan alta que el motor pierde pasos.",["Revisa la tensión de la correa","Reduce la velocidad 20 % y reintenta","Activa Z-hop para saltar sobre la pieza","Asegura buena adherencia de la pieza"],"Prueba: 60 mm/s · Z-hop 0,4 mm · Menos aceleración"],
+["Warping — esquinas levantadas","Las esquinas se curvan hacia arriba","El plástico se encoge al enfriar; caliente abajo y frío arriba levanta las esquinas.",["Sube la cama 5–10 °C","Activa el brim (borde)","Ventilador apagado las 3 primeras capas","Evita corrientes de aire sobre la impresora"],"PLA: Cama 60 °C · Brim 8 mm · Ventilador 0 % ×3 capas"],
+["Primera capa no pega","La primera capa no se queda en la cama","Boquilla lejos de la cama o cama con grasa/polvo.",["Nivela con la cama caliente","Limpia la cama","Baja el Z-offset: línea aplastada, no redonda","Mitad de velocidad en la primera capa"],"Primera capa: 25 mm/s · Ancho 120 % · Cama PLA 60 °C"],
+["Subextrusión — huecos","Paredes finas con huecos","Boquilla semitapada, filamento atascado o temperatura baja.",["Limpia la boquilla con cold-pull","Revisa el recorrido del filamento","Sube 5 °C y prueba","Confirma diámetro 1,75 mm en el laminador"],"Flujo 100 %; limpia primero, subir el flujo no cura"],
+["Mezcla de color (U1)","Un color invade otro en impresión de 4 colores","Queda filamento viejo en la boquilla al cambiar; poca purga ensucia el color.",["Aumenta la purga al cambiar de color","Más purga si un color claro sigue a uno oscuro","Mantén la torre de purga activada","Prueba en pequeño primero"],"U1: Oscuro → Claro necesita la máxima purga"],
+["Pata de elefante","La base se ensancha hacia afuera","Las primeras capas, blandas por el calor, se aplastan con el peso.",["Baja la cama 5 °C","Reduce un poco el flujo de la primera capa","Activa compensación de pata de elefante","O usa una balsa (raft)"],"Compensación 0,15–0,25 mm · Cama PLA 55–60 °C"],
+["Espagueti — pieza caída","Nido de plástico en la cama","La pieza se despegó y la boquilla siguió extruyendo en el aire.",["Primera capa bien pegada: esa es la cura","Usa brim en piezas con poca base","Revisa soportes en la vista previa","Vigila los primeros 10 minutos"],"U1: revisa la primera capa por cámara, salva impresiones"]]};
+DATA.fr={ui:{badge:"Pour Snapmaker U1 · Réponses en 12 langues",sub:"Impression ratée ? Posez la question dans <b>n'importe quelle langue</b> ou touchez un problème : l'app explique <b>pourquoi</b>, <b>comment corriger</b> et <b>quel réglage changer</b>, dans votre langue.",note:"✅ App fonctionnelle : choisissez votre langue, écrivez le problème dans n'importe quelle langue, la bonne réponse s'ouvre dans la langue choisie.",askH:"🗣️ Demandez dans votre langue",askPh:"ex. : fils fins sur mon impression / les coins se soulèvent",askBtn:"Voir la réponse",askHint:"Écrivez dans n'importe quelle langue : l'app comprend et répond dans la langue choisie ci-dessus.",noMatch:"Je ne reconnais pas encore. Touchez le problème le plus proche ci-dessous, ou essayez : fils, coins, couche décalée, première couche, mélange de couleur.",matched:"✅ Compris ! Votre problème :",probH:"1 · Quel problème voyez-vous ?",why:"Pourquoi :",step:"Étape",setting:"Réglage :",tick:"Cochez chaque étape ; à la fin, lancez un petit test.",done:"🎉 Terminé ! Petit test d'abord ; si c'est corrigé, lancez la grande impression.",prog:"étapes faites, continuez.",calcH:"2 · Calculateur de filament",lLeft:"Filament restant (grammes)",lPer:"Filament par impression (grammes)",lPrice:"Prix du filament (₹/kg)",oPrints:"impressions encore possibles",oCost:"coût matière par impression",printWord:"impressions",foot:"Print Doctor — pour apprendre l'impression 3D, dans sa langue."},p:[
+["Stringing — fils fins","Fils entre deux parties","Buse trop chaude ou filament humide : le plastique suinte pendant les déplacements.",["Séchez le filament : cause n°1","Baissez la buse de 5–10 °C et testez","Augmentez la rétraction, petit test","Augmentez la vitesse de déplacement"],"PLA : Buse 195–205 °C · Rétraction 0,8–1,2 mm · Déplacement 150 mm/s+"],
+["Décalage de couche","L'impression a glissé sur le côté","Courroie lâche, buse qui heurte la pièce, ou vitesse trop élevée.",["Vérifiez la tension des courroies","Réduisez la vitesse de 20 %","Activez le Z-hop","Assurez une bonne adhérence"],"Test : 60 mm/s · Z-hop 0,4 mm · Accélération réduite"],
+["Warping — coins relevés","Les coins se recourbent vers le haut","Le plastique se rétracte en refroidissant et soulève les coins.",["Plateau +5–10 °C","Activez le brim","Ventilateur coupé 3 premières couches","Évitez les courants d'air"],"PLA : Plateau 60 °C · Brim 8 mm · Ventilateur 0 % ×3"],
+["Première couche n'adhère pas","La première couche ne tient pas","Buse trop loin du plateau, ou plateau gras/poussiéreux.",["Nivellement plateau chaud","Nettoyez le plateau","Baissez le Z-offset : ligne écrasée, pas ronde","Vitesse de première couche divisée par 2"],"1re couche : 25 mm/s · Largeur 120 % · Plateau PLA 60 °C"],
+["Sous-extrusion — trous","Parois fines avec des vides","Buse partiellement bouchée, filament coincé ou température basse.",["Nettoyez la buse (cold-pull)","Vérifiez le trajet du filament","+5 °C et testez","Diamètre 1,75 mm dans le slicer"],"Débit 100 % ; débouchez d'abord"],
+["Mélange de couleur (U1)","Une couleur déborde sur l'autre (4 couleurs)","Il reste de l'ancien filament dans la buse ; purge insuffisante.",["Augmentez la purge au changement","Plus de purge clair après foncé","Gardez la tour de purge","Testez en petit d'abord"],"U1 : Foncé → Clair = purge maximale"],
+["Pied d'éléphant","La base s'élargit","Les premières couches ramollies s'écrasent sous le poids.",["Plateau −5 °C","Réduisez le débit de 1re couche","Compensation pied d'éléphant","Ou utilisez un raft"],"Compensation 0,15–0,25 mm · Plateau PLA 55–60 °C"],
+["Spaghetti — pièce tombée","Nid de plastique sur le plateau","La pièce s'est décollée et la buse a extrudé dans le vide.",["Première couche bien collée : le vrai remède","Brim pour petite surface de contact","Vérifiez les supports en aperçu","Surveillez les 10 premières minutes"],"U1 : contrôlez la 1re couche à la caméra"]]};
+DATA.de={ui:{badge:"Für Snapmaker U1 · Antworten in 12 Sprachen",sub:"Druck misslungen? Fragen Sie in <b>jeder Sprache</b> oder tippen Sie ein Problem an: Die App erklärt <b>warum</b>, <b>wie man es behebt</b> und <b>welche Einstellung</b> zu ändern ist – in Ihrer Sprache.",note:"✅ Funktionierende App: Sprache wählen, Problem in beliebiger Sprache schreiben, die richtige Antwort öffnet sich in der gewählten Sprache.",askH:"🗣️ In Ihrer Sprache fragen",askPh:"z. B.: feine Fäden am Druck / Ecken heben sich",askBtn:"Antwort zeigen",askHint:"In jeder Sprache schreiben – die App versteht das Problem und antwortet in der oben gewählten Sprache.",noMatch:"Noch nicht erkannt. Tippen Sie unten das ähnlichste Problem an oder versuchen Sie: Fäden, Ecken, Schichtversatz, erste Schicht, Farbvermischung.",matched:"✅ Verstanden! Ihr Problem:",probH:"1 · Welches Problem sehen Sie?",why:"Warum:",step:"Schritt",setting:"Einstellung:",tick:"Jeden Schritt abhaken; am Ende kleinen Testdruck machen.",done:"🎉 Fertig! Kleiner Testdruck – wenn behoben, großer Druck.",prog:"Schritte erledigt, weiter.",calcH:"2 · Filament-Rechner",lLeft:"Filament übrig (Gramm)",lPer:"Filament pro Druck (Gramm)",lPrice:"Filamentpreis (₹/kg)",oPrints:"weitere Drucke möglich",oCost:"Materialkosten pro Druck",printWord:"Drucke",foot:"Print Doctor – 3D-Druck lernen, in der eigenen Sprache."},p:[
+["Stringing — feine Fäden","Fäden zwischen zwei Teilen","Düse zu heiß oder Filament feucht: Kunststoff sickert beim Leerfahren.",["Filament trocknen – Hauptursache","Düse 5–10 °C kühler, testen","Retraktion erhöhen, kleiner Test","Reisegeschwindigkeit erhöhen"],"PLA: Düse 195–205 °C · Retraktion 0,8–1,2 mm · Reise 150 mm/s+"],
+["Schichtversatz","Druck ist seitlich verrutscht","Riemen locker, Düse stößt an, oder zu schnell für den Motor.",["Riemenspannung prüfen","Geschwindigkeit 20 % senken","Z-Hop aktivieren","Gute Haftung sicherstellen"],"Test: 60 mm/s · Z-Hop 0,4 mm · Weniger Beschleunigung"],
+["Warping — Ecken heben sich","Ecken biegen sich vom Bett hoch","Kunststoff schrumpft beim Abkühlen und zieht die Ecken hoch.",["Bett 5–10 °C heißer","Brim aktivieren","Lüfter erste 3 Schichten aus","Zugluft vermeiden"],"PLA: Bett 60 °C · Brim 8 mm · Lüfter 0 % ×3"],
+["Erste Schicht haftet nicht","Erste Schicht bleibt nicht auf dem Bett","Düse zu weit weg oder Bett fettig/staubig.",["Mit heißem Bett nivellieren","Bett reinigen","Z-Offset senken: Linie flach, nicht rund","Erste Schicht halb so schnell"],"1. Schicht: 25 mm/s · Breite 120 % · PLA-Bett 60 °C"],
+["Unterextrusion — Löcher","Dünne Wände mit Lücken","Düse teils verstopft, Filament klemmt oder zu kalt.",["Düse per Cold-Pull reinigen","Filamentweg prüfen","5 °C heißer, testen","Durchmesser 1,75 mm im Slicer"],"Fluss 100 %; erst Verstopfung lösen"],
+["Farbvermischung (U1)","Eine Farbe blutet in die andere (4 Farben)","Altes Filament bleibt in der Düse; zu wenig Purge.",["Purge beim Farbwechsel erhöhen","Hell nach Dunkel: noch mehr Purge","Prime Tower an lassen","Erst klein testen"],"U1: Dunkel → Hell braucht maximalen Flush"],
+["Elefantenfuß","Basis ist nach außen geweitet","Weiche erste Schichten werden vom Gewicht breitgedrückt.",["Bett 5 °C kühler","Fluss der 1. Schicht senken","Elefantenfuß-Kompensation an","Oder Raft verwenden"],"Kompensation 0,15–0,25 mm · PLA-Bett 55–60 °C"],
+["Spaghetti — Druck gefallen","Plastiknest auf dem Bett","Teil löste sich, Düse extrudierte in die Luft.",["Feste erste Schicht ist die Heilung","Brim bei kleiner Auflagefläche","Stützen in Vorschau prüfen","Erste 10 Minuten beobachten"],"U1: 1. Schicht per Kamera prüfen"]]};
+DATA.pt={ui:{badge:"Para Snapmaker U1 · Respostas em 12 idiomas",sub:"A impressão deu errado? Pergunte em <b>qualquer idioma</b> ou toque num problema: o app explica <b>por quê</b>, <b>como corrigir</b> e <b>qual ajuste mudar</b>, no seu idioma.",note:"✅ App funcionando: escolha o idioma, escreva o problema em qualquer idioma e a resposta certa abre no idioma escolhido.",askH:"🗣️ Pergunte no seu idioma",askPh:"ex.: fios finos na impressão / cantos levantando",askBtn:"Ver a resposta",askHint:"Escreva em qualquer idioma: o app entende e responde no idioma escolhido acima.",noMatch:"Ainda não reconheci. Toque no problema mais parecido abaixo ou tente: fios, cantos, camada deslocada, primeira camada, mistura de cor.",matched:"✅ Entendi! Seu problema:",probH:"1 · Qual problema você vê?",why:"Por quê:",step:"Passo",setting:"Ajuste:",tick:"Marque cada passo; no fim, faça um teste pequeno.",done:"🎉 Pronto! Teste pequeno; se corrigiu, impressão grande.",prog:"passos feitos, continue.",calcH:"2 · Calculadora de filamento",lLeft:"Filamento restante (gramas)",lPer:"Filamento por impressão (gramas)",lPrice:"Preço do filamento (₹/kg)",oPrints:"impressões ainda possíveis",oCost:"custo de material por impressão",printWord:"impressões",foot:"Print Doctor — aprender impressão 3D no seu idioma."},p:[
+["Stringing — fios finos","Fios entre duas partes","Bico quente demais ou filamento úmido pingando no deslocamento.",["Seque o filamento: causa principal","Baixe o bico 5–10 °C e teste","Aumente a retração, teste pequeno","Aumente a velocidade de viagem"],"PLA: Bico 195–205 °C · Retração 0,8–1,2 mm · Viagem 150 mm/s+"],
+["Deslocamento de camada","A impressão escorregou para o lado","Correia frouxa, bico batendo ou velocidade alta demais.",["Confira a tensão da correia","Reduza a velocidade 20%","Ative o Z-hop","Garanta boa aderência"],"Teste: 60 mm/s · Z-hop 0,4 mm · Menos aceleração"],
+["Warping — cantos levantando","Cantos curvam para cima","O plástico encolhe ao esfriar e puxa os cantos.",["Mesa +5–10 °C","Ative o brim","Ventoinha desligada nas 3 primeiras camadas","Evite correntes de ar"],"PLA: Mesa 60 °C · Brim 8 mm · Ventoinha 0% ×3"],
+["Primeira camada não cola","A primeira camada não fica na mesa","Bico longe da mesa ou mesa com gordura/poeira.",["Nivele com a mesa quente","Limpe a mesa","Baixe o Z-offset: linha achatada, não redonda","Metade da velocidade na 1ª camada"],"1ª camada: 25 mm/s · Largura 120% · Mesa PLA 60 °C"],
+["Subextrusão — furos","Paredes finas com vazios","Bico semi-entupido, filamento preso ou temperatura baixa.",["Limpe o bico (cold-pull)","Confira o caminho do filamento","+5 °C e teste","Diâmetro 1,75 mm no fatiador"],"Fluxo 100%; desentupa primeiro"],
+["Mistura de cor (U1)","Uma cor invade a outra (4 cores)","Resta filamento velho no bico; purga insuficiente.",["Aumente a purga na troca de cor","Claro após escuro: mais purga","Mantenha a torre de purga","Teste pequeno primeiro"],"U1: Escuro → Claro pede purga máxima"],
+["Pé de elefante","A base alarga para fora","Primeiras camadas moles são esmagadas pelo peso.",["Mesa −5 °C","Reduza o fluxo da 1ª camada","Compensação de pé de elefante","Ou use raft"],"Compensação 0,15–0,25 mm · Mesa PLA 55–60 °C"],
+["Espaguete — peça caiu","Ninho de plástico na mesa","A peça soltou e o bico extrudou no ar.",["Primeira camada firme é a cura","Brim em base pequena","Confira suportes na prévia","Observe os primeiros 10 minutos"],"U1: confira a 1ª camada pela câmera"]]};
+DATA.zh={ui:{badge:"适用于 Snapmaker U1 · 12 种语言解答",sub:"打印出问题了？用<b>任何语言</b>提问或点选问题——应用会用你的语言说明<b>为什么</b>、<b>如何修复</b>、<b>改哪个设置</b>。",note:"✅ 可用的应用：在上方选择语言，用任何语言写下问题，正确答案会以所选语言打开。",askH:"🗣️ 用你的语言提问",askPh:"例如：打印有拉丝 / 边角翘起来了",askBtn:"查看答案",askHint:"可用任何语言或文字输入——应用能理解问题，并用上方所选语言回答。",noMatch:"还没识别出来。请点选下方最接近的问题，或试试：拉丝、翘边、错层、首层、串色、炒面。",matched:"✅ 明白了！你的问题是：",probH:"1 · 你看到什么问题？",why:"原因：",step:"步骤",setting:"设置：",tick:"做完一步勾选一步；全部完成后先小测试打印。",done:"🎉 全部完成！先小测试打印，没问题再打大件。",prog:"步已完成，继续。",calcH:"2 · 耗材计算器",lLeft:"料盘剩余耗材（克）",lPer:"每件用量（克）",lPrice:"耗材价格（₹/公斤）",oPrints:"还能打印的件数",oCost:"每件材料成本",printWord:"件",foot:"Print Doctor——用自己的语言学 3D 打印。"},p:[
+["拉丝——细丝","两部分之间有细丝","喷嘴太热或耗材受潮，空走时塑料不断渗出。",["烘干耗材——这是最大原因","喷嘴降温 5–10°C 再测试","加大回抽，做小拉丝测试","提高空走速度"],"PLA：喷嘴 195–205°C · 回抽 0.8–1.2 mm · 空走 150 mm/s+"],
+["错层——层移位","打印突然横向错开","皮带松、喷嘴撞到模型，或速度太高电机丢步。",["检查皮带张紧度","速度降 20% 重试","开启 Z-hop 让喷嘴抬起越过模型","确保模型粘牢，松动会被撞"],"测试：60 mm/s · Z-hop 0.4 mm · 降低加速度"],
+["翘边——边角翘起","边角从热床翘起","塑料冷却收缩，下热上冷把边角拉起。",["热床升温 5–10°C","开启裙边 brim","前 3 层关风扇或极低","避免空调风直吹打印机"],"PLA：热床 60°C · Brim 8 mm · 前3层风扇 0%"],
+["首层不粘","第一层粘不住热床","喷嘴离热床太远，或热床有油污灰尘。",["热床加热后自动调平","清洁热床，去除指纹油","降低 Z 偏移：线条应微压扁而非圆","首层速度减半"],"首层：25 mm/s · 线宽 120% · PLA 热床 60°C"],
+["欠挤出——有孔洞","壁薄、层间有空缺","喷嘴半堵、耗材卡住，或温度太低流不畅。",["冷拉清洁喷嘴","检查耗材路径有无弯折卡住","升温 5°C 测试","确认切片中线径 1.75 mm"],"流量保持 100%，先疏通喷嘴"],
+["串色（U1）","四色打印一种颜色渗入另一种","换色时旧耗材残留在喷嘴，冲刷不足颜色发脏。",["加大换色冲刷量","深色后接浅色要冲刷更多","保持冲刷塔开启","先小测试，颜色干净再打大件"],"U1 提示：深→浅需要最大冲刷"],
+["象脚——底部外扩","底部向外鼓出","首层被热床软化，被上方重量压扩。",["热床降温 5°C","略降首层流量","开启象脚补偿","或加筏 raft 抬高模型"],"补偿 0.15–0.25 mm · PLA 热床 55–60°C"],
+["炒面——打印倒了","热床上一团塑料丝","模型脱落，喷嘴对空挤出。发现晚就浪费几小时。",["首层粘牢是根本","接触面小的模型务必加 brim","打印前预览检查支撑","长打印前先看 10 分钟"],"U1 提示：用摄像头检查首层成习惯"]]};
+DATA.ja={ui:{badge:"Snapmaker U1 用 · 12言語で回答",sub:"印刷が失敗しましたか？<b>どの言語でも</b>質問するか問題をタップしてください。<b>原因</b>・<b>直し方</b>・<b>変更する設定</b>をあなたの言語で説明します。",note:"✅ 動作するアプリ：上で言語を選び、どの言語でも問題を書くと、選んだ言語で正しい答えが開きます。",askH:"🗣️ あなたの言語で質問",askPh:"例：糸引きが出る / 角が反る",askBtn:"答えを見る",askHint:"どの言語・文字でも入力できます。アプリが問題を理解し、選んだ言語で答えます。",noMatch:"まだ認識できません。下で一番近い問題をタップするか、糸引き・反り・層ずれ・一層目・色混ざりと入力してください。",matched:"✅ 理解しました！問題は：",probH:"1 · どんな問題ですか？",why:"原因：",step:"手順",setting:"設定：",tick:"終わった手順にチェック。全て終わったら小さくテスト印刷。",done:"🎉 完了！小さくテストし、直れば本番印刷へ。",prog:"手順完了、続けましょう。",calcH:"2 · フィラメント計算",lLeft:"残りフィラメント（g）",lPer:"1回分（g）",lPrice:"価格（₹/kg）",oPrints:"あと印刷できる回数",oCost:"1回の材料費",printWord:"回",foot:"Print Doctor — 自分の言語で3Dプリントを学ぶ。"},p:[
+["糸引き — 細い糸","部分の間に細い糸","ノズルが熱すぎるかフィラメントが湿って、移動中に垂れます。",["フィラメントを乾燥（最大の原因）","ノズルを5–10°C下げてテスト","リトラクションを増やし小テスト","移動速度を上げる"],"PLA：ノズル195–205°C・リトラクション0.8–1.2mm・移動150mm/s+"],
+["層ずれ","印刷が横にずれた","ベルトの緩み、ノズルの衝突、速度過多で脱調。",["ベルト張力を確認","速度を20%下げて再試行","Z-hopを有効化","しっかり定着させる"],"テスト：60mm/s・Z-hop 0.4mm・加速度低下"],
+["反り — 角が浮く","角がベッドから浮く","冷却で縮み、下が熱く上が冷たいため角が引かれます。",["ベッドを5–10°C上げる","ブリムを有効化","最初の3層はファン停止","エアコンの風を避ける"],"PLA：ベッド60°C・ブリム8mm・ファン0%×3層"],
+["一層目が定着しない","一層目がベッドに残らない","ノズルが遠い、またはベッドの油・ほこり。",["ベッド加熱して自動レベリング","ベッドを清掃","Zオフセットを下げる（線は少し潰れて）","一層目の速度を半分に"],"一層目：25mm/s・線幅120%・PLAベッド60°C"],
+["押し出し不足 — 穴","壁が薄く隙間がある","ノズルの半詰まり、フィラメントの引っかかり、低温。",["コールドプルでノズル清掃","フィラメント経路を確認","5°C上げてテスト","直径1.75mmを確認"],"流量100%のまま、まず詰まり解消"],
+["色混ざり（U1）","4色印刷で色が混ざる","色替え時に古い材料がノズルに残り、パージ不足。",["色替えパージ量を増やす","濃→淡はさらに多く","プライムタワーを維持","まず小さくテスト"],"U1：濃→淡が最大フラッシュ必要"],
+["象の足","底が外に膨らむ","柔らかい一層目が重さで広がります。",["ベッドを5°C下げる","一層目の流量を少し下げる","象の足補正を有効化","ラフトを使う"],"補正0.15–0.25mm・PLAベッド55–60°C"],
+["スパゲッティ — 倒れた","ベッドに糸の塊","造形物が外れ、空中に押し出し続けました。",["一層目の定着が本当の治療","接触面が小さい物はブリム必須","プレビューでサポート確認","最初の10分を見守る"],"U1：カメラで一層目確認を習慣に"]]};
+DATA.ko={ui:{badge:"Snapmaker U1용 · 12개 언어로 답변",sub:"인쇄가 잘못됐나요? <b>어떤 언어로든</b> 묻거나 문제를 누르세요. <b>원인</b>·<b>해결법</b>·<b>바꿀 설정</b>을 당신의 언어로 알려줍니다.",note:"✅ 작동하는 앱: 위에서 언어를 고르고 어떤 언어로든 문제를 쓰면 선택한 언어로 정답이 열립니다.",askH:"🗣️ 당신의 언어로 묻기",askPh:"예: 실이 생겨요 / 모서리가 들려요",askBtn:"답변 보기",askHint:"어떤 언어나 문자로든 입력하세요. 앱이 문제를 이해하고 선택한 언어로 답합니다.",noMatch:"아직 인식하지 못했습니다. 아래에서 가장 비슷한 문제를 누르거나 실·들림·층 밀림·첫 층·색 번짐을 입력하세요.",matched:"✅ 이해했어요! 문제는:",probH:"1 · 어떤 문제가 보이나요?",why:"원인:",step:"단계",setting:"설정:",tick:"끝난 단계마다 체크하세요. 다 끝나면 작은 테스트 인쇄.",done:"🎉 완료! 작은 테스트 후 괜찮으면 큰 인쇄 시작.",prog:"단계 완료, 계속하세요.",calcH:"2 · 필라멘트 계산기",lLeft:"남은 필라멘트(그램)",lPer:"인쇄 1회 사용량(그램)",lPrice:"필라멘트 가격(₹/kg)",oPrints:"더 가능한 인쇄 횟수",oCost:"인쇄당 재료비",printWord:"회",foot:"Print Doctor — 자기 언어로 3D 프린팅 배우기."},p:[
+["스트링 — 가는 실","부분 사이에 가는 실","노즐이 너무 뜨겁거나 필라멘트가 습해 이동 중 흘러내립니다.",["필라멘트 건조 — 가장 큰 원인","노즐 5–10°C 낮춰 테스트","리트랙션 늘리고 작은 테스트","이동 속도 높이기"],"PLA: 노즐 195–205°C · 리트랙션 0.8–1.2mm · 이동 150mm/s+"],
+["층 밀림","인쇄가 옆으로 밀림","벨트 느슨함, 노즐 충돌, 과속으로 스텝 누락.",["벨트 장력 확인","속도 20% 낮춰 재시도","Z-hop 켜기","단단히 붙게 하기"],"테스트: 60mm/s · Z-hop 0.4mm · 가속도 낮추기"],
+["뒤틀림 — 모서리 들림","모서리가 베드에서 들림","식으며 수축해 모서리를 끌어올립니다.",["베드 5–10°C 높이기","브림 켜기","처음 3층 팬 끄기","에어컨 바람 피하기"],"PLA: 베드 60°C · 브림 8mm · 팬 0%×3층"],
+["첫 층 안 붙음","첫 층이 베드에 안 남음","노즐이 멀거나 베드에 기름·먼지.",["베드 가열 후 자동 레벨링","베드 청소","Z 오프셋 낮추기: 선이 살짝 눌리게","첫 층 속도 절반"],"첫 층: 25mm/s · 선폭 120% · PLA 베드 60°C"],
+["압출 부족 — 구멍","벽이 얇고 빈틈","노즐 반쯤 막힘, 필라멘트 걸림, 낮은 온도.",["콜드풀로 노즐 청소","필라멘트 경로 확인","5°C 올려 테스트","직경 1.75mm 확인"],"유량 100% 유지, 먼저 막힘 해결"],
+["색 번짐 (U1)","4색 인쇄에서 색이 섞임","색 교체 시 옛 재료가 노즐에 남고 퍼지 부족.",["색 교체 퍼지량 늘리기","진한→연한 색은 더 많이","프라임 타워 유지","먼저 작게 테스트"],"U1: 진한→연한 색이 최대 플러시 필요"],
+["코끼리 발","바닥이 밖으로 부풀음","부드러운 첫 층이 무게에 퍼집니다.",["베드 5°C 낮추기","첫 층 유량 조금 낮추기","코끼리 발 보정 켜기","래프트 사용"],"보정 0.15–0.25mm · PLA 베드 55–60°C"],
+["스파게티 — 넘어짐","베드에 실 뭉치","조형물이 떨어져 허공에 압출 계속.",["첫 층 접착이 진짜 치료","접촉면 작으면 브림 필수","미리보기에서 서포트 확인","처음 10분 지켜보기"],"U1: 카메라로 첫 층 확인 습관"]]};
+DATA.ar={ui:{badge:"لـ Snapmaker U1 · إجابات بـ12 لغة",sub:"فشلت الطباعة؟ اسأل <b>بأي لغة</b> أو اضغط مشكلة — يشرح التطبيق <b>السبب</b> و<b>الحل</b> و<b>الإعداد</b> بلغتك.",note:"✅ تطبيق يعمل: اختر لغتك في الأعلى واكتب مشكلتك بأي لغة، وستفتح الإجابة الصحيحة باللغة المختارة.",askH:"🗣️ اسأل بلغتك",askPh:"مثال: خيوط رفيعة في الطباعة / الزوايا ترتفع",askBtn:"عرض الإجابة",askHint:"اكتب بأي لغة أو خط — يفهم التطبيق المشكلة ويجيب باللغة المختارة أعلاه.",noMatch:"لم أتعرف بعد. اضغط أقرب مشكلة بالأسفل أو جرّب: خيوط، زوايا، انزياح الطبقة، الطبقة الأولى، اختلاط الألوان.",matched:"✅ فهمت! مشكلتك:",probH:"1 · ما المشكلة التي تراها؟",why:"السبب:",step:"خطوة",setting:"الإعداد:",tick:"علّم كل خطوة تنجزها؛ في النهاية اطبع اختبارًا صغيرًا.",done:"🎉 انتهى! اختبار صغير أولًا، ثم الطباعة الكبيرة.",prog:"خطوات منجزة، تابع.",calcH:"2 · حاسبة الخيط",lLeft:"الخيط المتبقي (غرام)",lPer:"الخيط لكل طباعة (غرام)",lPrice:"سعر الخيط (₹/كغ)",oPrints:"طبعات إضافية ممكنة",oCost:"تكلفة المادة لكل طباعة",printWord:"طبعة",foot:"Print Doctor — تعلّم الطباعة ثلاثية الأبعاد بلغتك."},p:[
+["خيوط رفيعة","خيوط بين جزأين","الفوهة ساخنة جدًا أو الخيط رطب فيتسرب أثناء التنقل.",["جفف الخيط — السبب الأكبر","اخفض الفوهة 5–10° واختبر","زد السحب واختبر صغيرًا","زد سرعة التنقل"],"PLA: فوهة 195–205° · سحب 0.8–1.2مم · تنقل 150مم/ث+"],
+["انزياح الطبقة","انزلقت الطباعة جانبًا","حزام مرتخٍ أو اصطدام الفوهة أو سرعة عالية.",["افحص شد الحزام","اخفض السرعة 20٪","فعّل Z-hop","تأكد من الالتصاق الجيد"],"اختبار: 60مم/ث · Z-hop 0.4مم · تسارع أقل"],
+["التواء — ارتفاع الزوايا","الزوايا تنحني للأعلى","ينكمش البلاستيك عند التبريد ويرفع الزوايا.",["ارفع السرير 5–10°","فعّل الحافة brim","أوقف المروحة أول 3 طبقات","تجنب تيارات الهواء"],"PLA: سرير 60° · Brim 8مم · مروحة 0٪ ×3"],
+["الطبقة الأولى لا تلتصق","لا تبقى على السرير","الفوهة بعيدة أو السرير دهني/مغبر.",["سوِّ مع تسخين السرير","نظف السرير","اخفض Z-offset: خط مضغوط قليلًا","نصف سرعة الطبقة الأولى"],"الأولى: 25مم/ث · عرض 120٪ · سرير PLA 60°"],
+["نقص البثق — ثقوب","جدران رفيعة بها فراغات","فوهة نصف مسدودة أو خيط عالق أو حرارة منخفضة.",["نظف الفوهة بالسحب البارد","افحص مسار الخيط","ارفع 5° واختبر","تأكد من قطر 1.75مم"],"التدفق 100٪؛ أزل الانسداد أولًا"],
+["اختلاط الألوان (U1)","لون يختلط بآخر في 4 ألوان","يبقى خيط قديم في الفوهة والتطهير قليل.",["زد التطهير عند تغيير اللون","فاتح بعد داكن: تطهير أكثر","أبقِ برج التهيئة","اختبر صغيرًا أولًا"],"U1: داكن → فاتح يحتاج أقصى تطهير"],
+["قدم الفيل","القاعدة تنتفخ للخارج","الطبقات الأولى اللينة تنضغط بالوزن.",["اخفض السرير 5°","قلل تدفق الطبقة الأولى","فعّل تعويض قدم الفيل","أو استخدم raft"],"تعويض 0.15–0.25مم · سرير PLA 55–60°"],
+["سباغيتي — سقطت الطباعة","عش بلاستيك على السرير","انفصل النموذج واستمرت الفوهة في الهواء.",["التصاق الطبقة الأولى هو العلاج","Brim لقاعدة صغيرة دائمًا","افحص الدعامات في المعاينة","راقب أول 10 دقائق"],"U1: افحص الطبقة الأولى بالكاميرا"]]};
+DATA.ru={ui:{badge:"Для Snapmaker U1 · Ответы на 12 языках",sub:"Печать не удалась? Спросите на <b>любом языке</b> или нажмите проблему — приложение объяснит <b>причину</b>, <b>решение</b> и <b>настройку</b> на вашем языке.",note:"✅ Рабочее приложение: выберите язык выше, напишите проблему на любом языке — правильный ответ откроется на выбранном языке.",askH:"🗣️ Спросите на своём языке",askPh:"напр.: тонкие нити на печати / углы поднимаются",askBtn:"Показать ответ",askHint:"Пишите на любом языке: приложение поймёт проблему и ответит на выбранном выше языке.",noMatch:"Пока не распознал. Нажмите ближайшую проблему ниже или попробуйте: нити, углы, смещение слоя, первый слой, смешение цвета.",matched:"✅ Понял! Ваша проблема:",probH:"1 · Какую проблему вы видите?",why:"Причина:",step:"Шаг",setting:"Настройка:",tick:"Отмечайте каждый шаг; в конце — маленькая тестовая печать.",done:"🎉 Готово! Сначала маленький тест, потом большая печать.",prog:"шагов сделано, продолжайте.",calcH:"2 · Калькулятор филамента",lLeft:"Осталось филамента (граммы)",lPer:"Филамента на печать (граммы)",lPrice:"Цена филамента (₹/кг)",oPrints:"ещё печатей возможно",oCost:"стоимость материала за печать",printWord:"печатей",foot:"Print Doctor — учите 3D-печать на своём языке."},p:[
+["Струны — тонкие нити","Нити между частями","Сопло слишком горячее или филамент влажный и течёт при перемещениях.",["Высушите филамент — главная причина","Сопло на 5–10 °C холоднее, тест","Увеличьте ретракт, маленький тест","Увеличьте скорость перемещения"],"PLA: сопло 195–205 °C · ретракт 0,8–1,2 мм · перемещение 150 мм/с+"],
+["Смещение слоя","Печать сдвинулась вбок","Слабый ремень, удар сопла или слишком высокая скорость.",["Проверьте натяжение ремней","Скорость −20 %, повторить","Включите Z-hop","Обеспечьте хорошую адгезию"],"Тест: 60 мм/с · Z-hop 0,4 мм · меньше ускорение"],
+["Коробление — углы вверх","Углы отгибаются от стола","Пластик сжимается при остывании и тянет углы.",["Стол +5–10 °C","Включите brim","Вентилятор выкл. первые 3 слоя","Избегайте сквозняков"],"PLA: стол 60 °C · brim 8 мм · вентилятор 0 % ×3"],
+["Первый слой не липнет","Первый слой не держится","Сопло далеко от стола или стол жирный/пыльный.",["Калибровка на горячем столе","Очистите стол","Опустите Z-offset: линия слегка прижата","Скорость первого слоя вдвое ниже"],"1-й слой: 25 мм/с · ширина 120 % · стол PLA 60 °C"],
+["Недоэкструзия — дыры","Тонкие стенки с пустотами","Сопло полузабито, филамент застревает или холодно.",["Прочистите сопло cold-pull","Проверьте тракт филамента","+5 °C и тест","Диаметр 1,75 мм в слайсере"],"Поток 100 %; сначала устраните засор"],
+["Смешение цвета (U1)","Один цвет переходит в другой (4 цвета)","Старый филамент остаётся в сопле, мало продувки.",["Увеличьте продувку при смене цвета","Светлый после тёмного — ещё больше","Держите башню продувки включённой","Сначала маленький тест"],"U1: тёмный → светлый требует макс. продувки"],
+["Слоновья нога","Основание расширяется","Мягкие первые слои расплющиваются весом.",["Стол −5 °C","Снизьте поток 1-го слоя","Компенсация слоновьей ноги","Или raft"],"Компенсация 0,15–0,25 мм · стол PLA 55–60 °C"],
+["Спагетти — печать упала","Гнездо пластика на столе","Модель оторвалась, сопло давило в воздух.",["Крепкий первый слой — настоящее лечение","Brim при малой площади контакта","Проверьте поддержки в превью","Следите первые 10 минут"],"U1: проверяйте 1-й слой по камере"]]};
+DATA.it={ui:{badge:"Per Snapmaker U1 · Risposte in 12 lingue",sub:"Stampa riuscita male? Chiedi in <b>qualsiasi lingua</b> o tocca un problema: l'app spiega <b>perché</b>, <b>come correggere</b> e <b>quale impostazione</b>, nella tua lingua.",note:"✅ App funzionante: scegli la lingua, scrivi il problema in qualsiasi lingua e la risposta giusta si apre nella lingua scelta.",askH:"🗣️ Chiedi nella tua lingua",askPh:"es.: fili sottili sulla stampa / angoli che si sollevano",askBtn:"Vedi la risposta",askHint:"Scrivi in qualsiasi lingua: l'app capisce e risponde nella lingua scelta sopra.",noMatch:"Non ho ancora capito. Tocca il problema più simile sotto o prova: fili, angoli, sfasamento, primo strato, mescolanza colore.",matched:"✅ Capito! Il tuo problema:",probH:"1 · Che problema vedi?",why:"Perché:",step:"Passo",setting:"Impostazione:",tick:"Spunta ogni passo; alla fine stampa un piccolo test.",done:"🎉 Fatto! Piccolo test; se risolto, stampa grande.",prog:"passi fatti, continua.",calcH:"2 · Calcolatore filamento",lLeft:"Filamento rimasto (grammi)",lPer:"Filamento per stampa (grammi)",lPrice:"Prezzo filamento (₹/kg)",oPrints:"stampe ancora possibili",oCost:"costo materiale per stampa",printWord:"stampe",foot:"Print Doctor — impara la stampa 3D nella tua lingua."},p:[
+["Stringing — fili sottili","Fili tra due parti","Ugello troppo caldo o filamento umido che cola negli spostamenti.",["Asciuga il filamento: causa principale","Ugello −5–10 °C e prova","Aumenta la retrazione, piccolo test","Aumenta velocità di spostamento"],"PLA: ugello 195–205 °C · retrazione 0,8–1,2 mm · spostamento 150 mm/s+"],
+["Sfasamento strato","La stampa si è spostata di lato","Cinghia lenta, ugello che urta o velocità eccessiva.",["Controlla tensione cinghie","Velocità −20% e riprova","Attiva Z-hop","Assicura buona adesione"],"Test: 60 mm/s · Z-hop 0,4 mm · meno accelerazione"],
+["Warping — angoli sollevati","Gli angoli si curvano in su","La plastica si restringe raffreddando e solleva gli angoli.",["Piatto +5–10 °C","Attiva il brim","Ventola spenta prime 3 strati","Evita correnti d'aria"],"PLA: piatto 60 °C · brim 8 mm · ventola 0% ×3"],
+["Primo strato non aderisce","Il primo strato non resta sul piatto","Ugello lontano o piatto unto/polveroso.",["Livella a piatto caldo","Pulisci il piatto","Abbassa Z-offset: linea schiacciata, non tonda","Metà velocità primo strato"],"1° strato: 25 mm/s · larghezza 120% · piatto PLA 60 °C"],
+["Sottoestrusione — buchi","Pareti sottili con vuoti","Ugello semi-otturato, filamento incastrato o freddo.",["Pulisci ugello (cold-pull)","Controlla percorso filamento","+5 °C e prova","Diametro 1,75 mm nello slicer"],"Flusso 100%; prima stura l'ugello"],
+["Mescolanza colore (U1)","Un colore invade l'altro (4 colori)","Resta filamento vecchio nell'ugello; spurgo insufficiente.",["Aumenta spurgo al cambio colore","Chiaro dopo scuro: più spurgo","Mantieni torre di spurgo","Prova in piccolo prima"],"U1: scuro → chiaro richiede spurgo massimo"],
+["Piede d'elefante","La base si allarga","I primi strati molli si schiacciano col peso.",["Piatto −5 °C","Riduci flusso 1° strato","Compensazione piede d'elefante","O usa raft"],"Compensazione 0,15–0,25 mm · piatto PLA 55–60 °C"],
+["Spaghetti — stampa caduta","Nido di plastica sul piatto","Il pezzo si è staccato e l'ugello ha estruso in aria.",["Primo strato saldo è la cura","Brim per base piccola","Controlla supporti in anteprima","Osserva i primi 10 minuti"],"U1: controlla il 1° strato in camera"]]};
+
+let lang='en',cur=-1;
+const $=id=>document.getElementById(id);
+const langbar=$('langbar');
+LANGS.forEach(([code,name])=>{const b=document.createElement('button');b.textContent=name;b.dataset.code=code;b.onclick=()=>setLang(code);langbar.appendChild(b)});
+function setLang(code){lang=code;const d=DATA[code],u=d.ui;
+ document.documentElement.lang=code;document.documentElement.dir=(code==='ar')?'rtl':'ltr';
+ document.querySelectorAll('#langbar button').forEach(b=>b.classList.toggle('on',b.dataset.code===code));
+ $('badge').textContent=u.badge;$('sub').innerHTML=u.sub;$('note').textContent=u.note;
+ $('askH').textContent=u.askH;$('askbox').placeholder=u.askPh;$('askbtn').textContent=u.askBtn;$('askhint').textContent=u.askHint;
+ $('probH').textContent=u.probH;$('calcH').textContent=u.calcH;
+ $('lLeft').textContent=u.lLeft;$('lPer').textContent=u.lPer;$('lPrice').textContent=u.lPrice;
+ $('oPrints').textContent=u.oPrints;$('oCost').textContent=u.oCost;$('foot').innerHTML=u.foot;
+ $('askmsg').style.display='none';
+ const grid=$('grid');grid.innerHTML='';
+ d.p.forEach((p,i)=>{const b=document.createElement('button');b.className='sym'+(i===cur?' on':'');
+  b.innerHTML=`<span class="ic">${ICONS[i]}</span><b>${p[0]}</b><small>${p[1]}</small>`;
+  b.onclick=()=>show(i);grid.appendChild(b)});
+ if(cur>=0)show(cur,true);
+ calc();
+}
+function show(i,keep){cur=i;const d=DATA[lang],u=d.ui,p=d.p[i],res=$('result');
+ document.querySelectorAll('.sym').forEach((x,j)=>x.classList.toggle('on',j===i));
+ res.style.display='block';
+ res.innerHTML=`<h3>${ICONS[i]} ${p[0]}</h3><p class="why"><b>${u.why}</b> ${p[2]}</p>`+
+  p[3].map((s,j)=>`<label class="step"><input type="checkbox" onchange="tick(this)"><span><b>${u.step} ${j+1}:</b> ${s}</span></label>`).join('')+
+  `<div class="set">⚙️ <b>${u.setting}</b> ${p[4]}</div><div class="bar"><i id="fill"></i></div><p class="why" id="msg" style="margin-top:10px">${u.tick}</p>`;
+ if(!keep)res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function tick(c){const u=DATA[lang].ui;c.closest('.step').classList.toggle('done',c.checked);
+ const all=document.querySelectorAll('#result input[type=checkbox]'),done=[...all].filter(x=>x.checked).length;
+ $('fill').style.width=(done/all.length*100)+'%';
+ $('msg').textContent=done===all.length?u.done:done+' / '+all.length+' '+u.prog;}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+$('askbtn').onclick=()=>{
+ const q=norm($('askbox').value.trim()),u=DATA[lang].ui,msg=$('askmsg');
+ if(!q){msg.style.display='block';msg.textContent=u.noMatch;return}
+ let best=-1,bestScore=0;
+ KW.forEach((kw,i)=>{let score=0;
+  kw.split(' ').forEach(w=>{const nw=norm(w);const hit=/^[a-z0-9-]+$/.test(nw)?q.split(/[^a-z0-9-]+/).includes(nw):q.includes(nw);if(nw.length>=2&&hit)score+=nw.length});
+  // also match against every language's problem titles
+  Object.values(DATA).forEach(d=>{const t=norm(d.p[i][0]+' '+d.p[i][1]);
+   t.split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af\u0600-\u06ff\u0400-\u04ff]+/).forEach(w=>{if(w.length>=4&&q.split(/\s+/).includes(w))score+=2})});
+  if(score>bestScore){bestScore=score;best=i}});
+ msg.style.display='block';
+ if(best<0||bestScore===0){msg.textContent=u.noMatch;return}
+ msg.textContent=u.matched+' '+DATA[lang].p[best][0];
+ show(best);
+};
+$('askbox').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('askbtn').click()});
+function calc(){const l=+$('left').value||0,p=Math.max(1,+$('per').value||1),pr=+$('price').value||0;
+ $('prints').textContent=Math.floor(l/p)+' '+DATA[lang].ui.printWord;
+ $('cost').textContent='₹'+Math.round(p/1000*pr);}
+['left','per','price'].forEach(id=>$(id).addEventListener('input',calc));
+setLang('en');
+</script>
+</body></html>
